@@ -1,0 +1,29 @@
+# Importamos pandas
+import pandas as pd
+
+# 1 Cargar el dataset
+datos = pd.read_csv("datos_MD.csv")
+
+# 2 Resumen estadístico con describe()
+print("Resumen estadístico del dataset:\n")
+print(datos.describe(include="all"))
+
+# 3 Identificar tipos de datos
+print("\nTipos de datos de cada columna:\n")
+print(datos.dtypes)
+
+# 4 Mostrar los primeros y últimos registros
+print("\nPrimeros 5 registros:\n")
+print(datos.head())
+print("\nÚltimos 5 registros:\n")
+print(datos.tail())
+
+# 5 Ordenar los resultados por la columna 'age'
+print("\nDataset ordenado por edad:\n")
+print(datos.sort_values(by="age").head())
+
+# 6 Medidas estadísticas sobre la columna 'age'
+print("\nMedidas estadísticas sobre la edad:\n")
+print(f"Media: {datos['age'].mean()}")
+print(f"Mediana: {datos['age'].median()}")
+print(f"Desviación estándar: {datos['age'].std()}")
